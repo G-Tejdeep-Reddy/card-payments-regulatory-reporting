@@ -1,0 +1,13 @@
+CREATE TABLE auth(txn_id INTEGER PRIMARY KEY, day TEXT, currency TEXT, amount INTEGER,status TEXT,segment TEXT,issuer TEXT,pos TEXT,channel TEXT,mcc TEXT,fx_ppm INTEGER);
+CREATE TABLE capture(capture_id INTEGER PRIMARY KEY,txn_id INTEGER,amount INTEGER,currency TEXT);
+CREATE TABLE clearing(event_id INTEGER PRIMARY KEY,capture_id INTEGER,txn_id INTEGER,amount INTEGER,currency TEXT,day TEXT,arrival TEXT,revision INTEGER);
+CREATE TABLE settlement(event_id INTEGER PRIMARY KEY,capture_id INTEGER,txn_id INTEGER,net INTEGER,fee INTEGER,currency TEXT,arrival TEXT,revision INTEGER);
+CREATE TABLE adjustment(txn_id INTEGER,kind TEXT,amount INTEGER,currency TEXT);
+CREATE TABLE fraud(txn_id INTEGER,amount INTEGER,currency TEXT,status TEXT);
+CREATE TABLE oracle(txn_id INTEGER PRIMARY KEY,eur_cents INTEGER,is_fraud INTEGER);
+CREATE TABLE injected(txn_id INTEGER PRIMARY KEY,kind TEXT);
+CREATE TABLE source_revision(source TEXT,event_id INTEGER,capture_id INTEGER,txn_id INTEGER,amount INTEGER,currency TEXT,day TEXT,arrival TEXT,revision INTEGER);
+CREATE TABLE run_context(version INTEGER,cutoff TEXT);
+CREATE TABLE run_history(version INTEGER,cutoff TEXT,exceptions INTEGER,volume INTEGER,eur_cents INTEGER,release TEXT);
+CREATE TABLE exception_history(version INTEGER,txn_id INTEGER,control_id TEXT);
+CREATE INDEX ix_cap ON capture(txn_id); CREATE INDEX ix_cl ON clearing(capture_id); CREATE INDEX ix_st ON settlement(capture_id);

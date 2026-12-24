@@ -1,0 +1,8 @@
+target,source,transformation,control
+period,auth.day,Fixed Q1 2025 scope,Reporting cutoff
+issuer,auth.issuer,Direct issuer country,Scope review
+pos,auth.pos,Direct point of sale country,Scope review
+channel,auth.channel,Remote classification,Scope review
+mcc,auth.mcc,Direct merchant category,Scope review
+volume,capture.txn_id,Count distinct validated purchases,Capture controls
+value_eur_cents,capture.amount + auth.fx_ppm,Sum per purchase then round FX conversion,Currency and amount reconciliation

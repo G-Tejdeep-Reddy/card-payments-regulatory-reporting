@@ -1,0 +1,16 @@
+{
+  "authorizations": 100000,
+  "eligible_truth": 89994,
+  "exceptions": 2772,
+  "true_positive": 2772,
+  "false_positive": 0,
+  "false_negative": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "truth_value_cents": 576178535,
+  "raw_value_cents": 576220109,
+  "validated_value_cents": 558783226,
+  "release_status": "BLOCKED",
+  "benchmark": "Illustrative assumptions (not ECB observations)",
+  "seed": 42
+}

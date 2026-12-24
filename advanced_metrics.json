@@ -1,0 +1,32 @@
+{
+  "seed": 42,
+  "benchmark": "illustrative assumptions",
+  "runs": [
+    {
+      "version": 1,
+      "cutoff": "2025-04-05",
+      "authorizations": 2000,
+      "truth_volume": 1794,
+      "validated_volume": 1738,
+      "exceptions": 56,
+      "false_positive": 0,
+      "false_negative": 0,
+      "truth_eur_cents": 11230380,
+      "validated_eur_cents": 10890464,
+      "release": "BLOCKED"
+    },
+    {
+      "version": 2,
+      "cutoff": "2025-04-15",
+      "authorizations": 2000,
+      "truth_volume": 1794,
+      "validated_volume": 1744,
+      "exceptions": 50,
+      "false_positive": 0,
+      "false_negative": 0,
+      "truth_eur_cents": 11230380,
+      "validated_eur_cents": 10930730,
+      "release": "BLOCKED"
+    }
+  ]
+}
